@@ -79,8 +79,8 @@ a:hover { color: var(--accent-dk); text-decoration: underline; text-underline-of
   width: 18px; height: 18px;
   padding: 0; border: none; cursor: pointer;
   background-color: #222;
-  -webkit-mask: url(/images/moon.svg) center / 15px no-repeat;
-          mask: url(/images/moon.svg) center / 15px no-repeat;
+  -webkit-mask: url(/images/moon.svg) center / 12px no-repeat;
+          mask: url(/images/moon.svg) center / 12px no-repeat;
 }
 .theme-toggle:hover { background-color: var(--accent); }
 html.dark .theme-toggle {

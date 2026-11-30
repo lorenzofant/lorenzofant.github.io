@@ -42,3 +42,8 @@ Created `dist/site.css` with all shared CSS (design tokens, reset, nav, hero, fo
 
 ## About hero dark-mode toggle (2026-11-30)
 - Click on about-page hero toggles dark mode (same JS as home). Day: `images/Panorama.jpg`, night: `images/about_night.png` (renamed from "Dramatic Lightning Over a Silhouetted Ridge.png").
+
+## Dark-mode nav button (2026-11-30)
+- `dist/theme.js` (loaded on all 5 pages before `</body>`) handles toggle: `.theme-toggle` nav button + click on any `.hero-img[data-night]` (night image URL in `data-night`). Replaced the inline copies on home + about.
+- Nav markup: `.nav-links`, `.nav-menu-btn`, `.theme-toggle` now wrapped in `.nav-right` (all 5 pages, incl. 404).
+- Icons `images/moon.svg`, `images/sun.svg` (renamed from svgrepo files), drawn via CSS mask: moon #222 in light, sun #fff in dark, accent on hover (`dist/site.css`).

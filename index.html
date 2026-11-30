@@ -73,12 +73,15 @@
 <nav class="proto-nav" role="navigation" aria-label="Main navigation">
   <div class="nav-inner">
     <a class="nav-logo" href="https://lorenzofant.github.io">Home</a>
-    <div class="nav-links">
-      <a href="/research/">Research</a>
-      <a href="/publications/">Publications</a>
-      <a href="/about/">About</a>
+    <div class="nav-right">
+      <div class="nav-links">
+        <a href="/research/">Research</a>
+        <a href="/publications/">Publications</a>
+        <a href="/about/">About</a>
+      </div>
+      <button class="nav-menu-btn" onclick="toggleNav()" aria-controls="nav-dropdown">Menu</button>
+      <button class="theme-toggle" type="button" aria-label="Toggle dark mode"></button>
     </div>
-    <button class="nav-menu-btn" onclick="toggleNav()" aria-controls="nav-dropdown">Menu</button>
   </div>
 </nav>
 <div class="nav-dropdown" id="nav-dropdown">
@@ -90,7 +93,7 @@
 <div class="page-outer">
 
   <div class="hero-wrap">
-    <img class="hero-img" src="https://lorenzofant.github.io/images/sicily_cut.jpg" alt="Coastal landscape, Sicily">
+    <img class="hero-img" src="https://lorenzofant.github.io/images/sicily_cut.jpg" data-night="https://lorenzofant.github.io/images/sicily_cut_notte.png" alt="Coastal landscape, Sicily">
     <div class="hero-accent"></div>
   </div>
 
@@ -166,27 +169,7 @@
       document.getElementById('nav-dropdown').classList.remove('open');
     }
   });
-
-  var heroImg = document.querySelector('.hero-img');
-  var DAY = 'https://lorenzofant.github.io/images/sicily_cut.jpg';
-  var NIGHT = 'https://lorenzofant.github.io/images/sicily_cut_notte.png';
-
-  if (document.documentElement.classList.contains('dark')) heroImg.src = NIGHT;
-
-  function applyDark(on) {
-    document.documentElement.classList.toggle('dark', on);
-    heroImg.src = on ? NIGHT : DAY;
-    localStorage.setItem('dark', on ? '1' : '0');
-  }
-
-  heroImg.addEventListener('click', function() {
-    var going = !document.documentElement.classList.contains('dark');
-    heroImg.style.opacity = '0';
-    setTimeout(function() {
-      applyDark(going);
-      heroImg.style.opacity = '';
-    }, 200);
-  });
 </script>
+<script src="/dist/theme.js"></script>
 </body>
 </html>

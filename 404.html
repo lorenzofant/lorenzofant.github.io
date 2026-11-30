@@ -32,12 +32,15 @@
 <nav class="proto-nav" role="navigation" aria-label="Main navigation">
   <div class="nav-inner">
     <a class="nav-logo" href="https://lorenzofant.github.io">Home</a>
-    <div class="nav-links">
-      <a href="/research/">Research</a>
-      <a href="/publications/">Publications</a>
-      <a href="/about/">About</a>
+    <div class="nav-right">
+      <div class="nav-links">
+        <a href="/research/">Research</a>
+        <a href="/publications/">Publications</a>
+        <a href="/about/">About</a>
+      </div>
+      <button class="nav-menu-btn" onclick="toggleNav()" aria-controls="nav-dropdown">Menu</button>
+      <button class="theme-toggle" type="button" aria-label="Toggle dark mode"></button>
     </div>
-    <button class="nav-menu-btn" onclick="toggleNav()" aria-controls="nav-dropdown">Menu</button>
   </div>
 </nav>
 <div class="nav-dropdown" id="nav-dropdown">
@@ -69,5 +72,6 @@
     }
   });
 </script>
+<script src="/dist/theme.js"></script>
 </body>
 </html>

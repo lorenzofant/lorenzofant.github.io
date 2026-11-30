@@ -18,7 +18,6 @@
     gtag('config', 'G-Y45WJGRM63');
   </script>
   <style>
-    .hero-img { cursor: pointer; transition: opacity 0.2s; }
     .about-text { font-size: 0.95rem; line-height: 1.78; color: var(--text); margin: 0 0 0.9rem; }
     .about-text a { text-decoration: underline; text-underline-offset: 2px; }
     .about-section { margin: 2rem 0 0; padding-top: 1.5rem; border-top: 1px solid rgba(74,124,89,0.14); }
@@ -63,12 +62,15 @@
 <nav class="proto-nav" role="navigation" aria-label="Main navigation">
   <div class="nav-inner">
     <a class="nav-logo" href="https://lorenzofant.github.io">Home</a>
-    <div class="nav-links">
-      <a href="/research/">Research</a>
-      <a href="/publications/">Publications</a>
-      <a href="/about/" style="color:var(--accent)">About</a>
+    <div class="nav-right">
+      <div class="nav-links">
+        <a href="/research/">Research</a>
+        <a href="/publications/">Publications</a>
+        <a href="/about/" style="color:var(--accent)">About</a>
+      </div>
+      <button class="nav-menu-btn" onclick="toggleNav()" aria-controls="nav-dropdown">Menu</button>
+      <button class="theme-toggle" type="button" aria-label="Toggle dark mode"></button>
     </div>
-    <button class="nav-menu-btn" onclick="toggleNav()" aria-controls="nav-dropdown">Menu</button>
   </div>
 </nav>
 <div class="nav-dropdown" id="nav-dropdown">
@@ -80,7 +82,7 @@
 <div class="page-outer">
 
   <div class="hero-wrap">
-    <img class="hero-img" src="https://lorenzofant.github.io/images/Panorama.jpg" alt="Panoramic landscape">
+    <img class="hero-img" src="https://lorenzofant.github.io/images/Panorama.jpg" data-night="https://lorenzofant.github.io/images/about_night.png" alt="Panoramic landscape">
     <div class="hero-accent"></div>
   </div>
 
@@ -245,27 +247,7 @@
     if (fromTouch) { fromTouch = false; return; }
     plusSlides(1);
   });
-
-  var heroImg = document.querySelector('.hero-img');
-  var DAY = 'https://lorenzofant.github.io/images/Panorama.jpg';
-  var NIGHT = 'https://lorenzofant.github.io/images/about_night.png';
-
-  if (document.documentElement.classList.contains('dark')) heroImg.src = NIGHT;
-
-  function applyDark(on) {
-    document.documentElement.classList.toggle('dark', on);
-    heroImg.src = on ? NIGHT : DAY;
-    localStorage.setItem('dark', on ? '1' : '0');
-  }
-
-  heroImg.addEventListener('click', function() {
-    var going = !document.documentElement.classList.contains('dark');
-    heroImg.style.opacity = '0';
-    setTimeout(function() {
-      applyDark(going);
-      heroImg.style.opacity = '';
-    }, 200);
-  });
 </script>
+<script src="/dist/theme.js"></script>
 </body>
 </html>

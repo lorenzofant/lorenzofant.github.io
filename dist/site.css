@@ -74,6 +74,22 @@ a:hover { color: var(--accent-dk); text-decoration: underline; text-underline-of
   padding: 0;
 }
 .nav-menu-btn:hover { color: var(--accent); }
+.nav-right { display: flex; align-items: center; gap: 1.75rem; }
+.theme-toggle {
+  width: 18px; height: 18px;
+  padding: 0; border: none; cursor: pointer;
+  background-color: #222;
+  -webkit-mask: url(/images/moon.svg) center / contain no-repeat;
+          mask: url(/images/moon.svg) center / contain no-repeat;
+}
+.theme-toggle:hover { background-color: var(--accent); }
+html.dark .theme-toggle {
+  background-color: #fff;
+  -webkit-mask-image: url(/images/sun.svg);
+          mask-image: url(/images/sun.svg);
+}
+html.dark .theme-toggle:hover { background-color: var(--accent); }
+.hero-img[data-night] { cursor: pointer; transition: opacity 0.2s; }
 .nav-dropdown {
   display: none;
   flex-direction: column;
@@ -168,6 +184,7 @@ a:hover { color: var(--accent-dk); text-decoration: underline; text-underline-of
 @media (max-width: 60em) {
   .nav-links { display: none; }
   .nav-menu-btn { display: block; }
+  .nav-right { gap: 1.25rem; }
   .hero-img { height: 200px; }
   .page-header { padding-left: 1rem; padding-right: 1rem; }
   .page-content { padding-left: 1rem; padding-right: 1rem; }

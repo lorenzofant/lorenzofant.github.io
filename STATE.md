@@ -39,3 +39,6 @@ Created `dist/site.css` with all shared CSS (design tokens, reset, nav, hero, fo
 - Cause of stall at 2026-08-01: workflow state `disabled_inactivity` (GitHub disables cron after 60 days w/o repo activity; bot commits don't count). July run also failed (Scholar blocking).
 - Fix: workflow now retries fetch 3×, and a final `if: always()` step calls the `.../enable` API to reset the inactivity timer (`actions: write`). Script exits 1 if 0 pubs fetched.
 - Manual step needed once: re-enable workflow in GitHub Actions UI, then "Run workflow".
+
+## About hero dark-mode toggle (2026-11-30)
+- Click on about-page hero toggles dark mode (same JS as home). Day: `images/Panorama.jpg`, night: `images/about_night.png` (renamed from "Dramatic Lightning Over a Silhouetted Ridge.png").

@@ -18,6 +18,7 @@
     gtag('config', 'G-Y45WJGRM63');
   </script>
   <style>
+    .hero-img { cursor: pointer; transition: opacity 0.2s; }
     .about-text { font-size: 0.95rem; line-height: 1.78; color: var(--text); margin: 0 0 0.9rem; }
     .about-text a { text-decoration: underline; text-underline-offset: 2px; }
     .about-section { margin: 2rem 0 0; padding-top: 1.5rem; border-top: 1px solid rgba(74,124,89,0.14); }
@@ -243,6 +244,27 @@
   slideshowEl.addEventListener('click', function() {
     if (fromTouch) { fromTouch = false; return; }
     plusSlides(1);
+  });
+
+  var heroImg = document.querySelector('.hero-img');
+  var DAY = 'https://lorenzofant.github.io/images/Panorama.jpg';
+  var NIGHT = 'https://lorenzofant.github.io/images/about_night.png';
+
+  if (document.documentElement.classList.contains('dark')) heroImg.src = NIGHT;
+
+  function applyDark(on) {
+    document.documentElement.classList.toggle('dark', on);
+    heroImg.src = on ? NIGHT : DAY;
+    localStorage.setItem('dark', on ? '1' : '0');
+  }
+
+  heroImg.addEventListener('click', function() {
+    var going = !document.documentElement.classList.contains('dark');
+    heroImg.style.opacity = '0';
+    setTimeout(function() {
+      applyDark(going);
+      heroImg.style.opacity = '';
+    }, 200);
   });
 </script>
 </body>

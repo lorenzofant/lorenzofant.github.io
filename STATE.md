@@ -34,3 +34,8 @@ Created `dist/site.css` with all shared CSS (design tokens, reset, nav, hero, fo
 - ResearchGate: `https://www.researchgate.net/profile/Lorenzo-Fant`
 - Twitter: `https://twitter.com/lorenzo_fant`
 - Strava: `https://www.strava.com/athletes/58651578`
+
+## Publications auto-update (2026-11-30)
+- Cause of stall at 2026-08-01: workflow state `disabled_inactivity` (GitHub disables cron after 60 days w/o repo activity; bot commits don't count). July run also failed (Scholar blocking).
+- Fix: workflow now retries fetch 3×, and a final `if: always()` step calls the `.../enable` API to reset the inactivity timer (`actions: write`). Script exits 1 if 0 pubs fetched.
+- Manual step needed once: re-enable workflow in GitHub Actions UI, then "Run workflow".

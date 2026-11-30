@@ -70,6 +70,10 @@ def fetch():
         })
         print(f"  [{i+1}/{len(raw_pubs)}] {title[:60]}")
 
+    if not pubs:
+        print("No publications fetched — refusing to overwrite data.json", file=sys.stderr)
+        sys.exit(1)
+
     # Sort by year descending, None last
     pubs.sort(key=lambda x: (x["year"] is None, -(x["year"] or 0)))
 

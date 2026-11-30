@@ -11,6 +11,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
+      actions: write   # needed by the keep-alive step
 
     steps:
       - uses: actions/checkout@v4
@@ -22,8 +23,15 @@ jobs:
       - name: Install scholarly
         run: pip install scholarly
 
+      # Google Scholar intermittently blocks GitHub runners; retry a few times.
       - name: Fetch publications
-        run: python scripts/fetch_scholar.py
+        run: |
+          for i in 1 2 3; do
+            python scripts/fetch_scholar.py && exit 0
+            echo "Attempt $i failed; retrying in 120 s"
+            sleep 120
+          done
+          exit 1
 
       - name: Commit if changed
         run: |
@@ -34,3 +42,11 @@ jobs:
             git commit -m "chore: update publications from Google Scholar [skip ci]" &&
             git push
           )
+
+      # GitHub disables scheduled workflows after 60 days without repo activity
+      # (bot commits don't count). Re-enabling via the API resets that timer.
+      - name: Keep workflow alive
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/update-publications.yml/enable"

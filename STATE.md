@@ -47,3 +47,4 @@ Created `dist/site.css` with all shared CSS (design tokens, reset, nav, hero, fo
 - `dist/theme.js` (loaded on all 5 pages before `</body>`) handles toggle: `.theme-toggle` nav button + click on any `.hero-img[data-night]` (night image URL in `data-night`). Replaced the inline copies on home + about.
 - Nav markup: `.nav-links`, `.nav-menu-btn`, `.theme-toggle` now wrapped in `.nav-right` (all 5 pages, incl. 404).
 - Icons `images/moon.svg`, `images/sun.svg` (renamed from svgrepo files), drawn via CSS mask: moon #222 in light, sun #fff in dark, accent on hover (`dist/site.css`).
+- Initial mode: saved `localStorage.dark` if set, else device `prefers-color-scheme` (head script, all 5 pages).

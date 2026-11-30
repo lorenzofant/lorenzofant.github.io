@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://lorenzofant.github.io/publications/">
 <link rel="icon" href="/images/jelly.png">
 <link rel="stylesheet" href="/dist/site.css">
-<script>if(localStorage.getItem('dark')==='1')document.documentElement.classList.add('dark');</script>
+<script>var d=localStorage.getItem('dark');if(d==='1'||(d===null&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark');</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-Y45WJGRM63"></script>
 <script>
   window.dataLayer = window.dataLayer || [];

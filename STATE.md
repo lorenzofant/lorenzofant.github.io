@@ -49,3 +49,4 @@ Created `dist/site.css` with all shared CSS (design tokens, reset, nav, hero, fo
 - Icons `images/moon.svg`, `images/sun.svg` (renamed from svgrepo files), drawn via CSS mask: moon #222 in light, sun #fff in dark, accent on hover (`dist/site.css`).
 - Initial mode: saved `localStorage.dark` if set, else device `prefers-color-scheme` (head script, all 5 pages).
 - 2026-11-30: manual runs failed: scholarly 1.7.11 imports `bibtexparser.bibdatabase`, removed in bibtexparser 2.x → pinned `bibtexparser<2` in workflow (verified locally: 16 pubs). Bumped checkout@v5, setup-python@v6 (Node 24).
+- Excluded junk Scholar entries via `EXCLUDE_TITLES` in fetch_scholar.py ("Bassi,.(2016)", "New Approaches To Nuclear Quantum Effects…"); also removed from data.json.

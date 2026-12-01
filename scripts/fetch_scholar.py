@@ -7,6 +7,11 @@ import sys
 from datetime import date
 
 SCHOLAR_ID = "Fqnde5sAAAAJ"
+# Scholar entries to hide (matched case-insensitively on title prefix)
+EXCLUDE_TITLES = [
+    "bassi,.(2016)",
+    "new approaches to nuclear quantum effects",
+]
 OUTPUT = os.path.join(os.path.dirname(__file__), "..", "publications", "data.json")
 
 
@@ -39,6 +44,9 @@ def fetch():
         bib = p.get("bib", {})
         title = bib.get("title", "").strip()
         if not title:
+            continue
+
+        if any(title.lower().startswith(t) for t in EXCLUDE_TITLES):
             continue
 
         # Skip obvious non-papers (datasets, thesis chapters labelled as data)

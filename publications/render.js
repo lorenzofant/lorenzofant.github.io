@@ -2,12 +2,14 @@
   var container = document.getElementById('publications-auto');
   if (!container) return;
 
-  var CONF_RE = /meeting|conference|symposium|workshop|proceedings|congress/i;
+  var CONF_RE = /meeting|conference|symposium|workshop|proceedings|congress|summit/i;
+  var THESIS_RE = /^SISSA$/i;  // PhD thesis
 
   function keep(p) {
     if (!p.year || p.year <= 2020) return false;
     if (!p.journal) return false;
     if (CONF_RE.test(p.journal)) return false;
+    if (THESIS_RE.test(p.journal)) return false;
     return true;
   }
 

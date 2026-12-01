@@ -1,5 +1,5 @@
 {
-  "updated": "2026-08-01",
+  "updated": "2026-12-01",
   "publications": [
     {
       "title": "Eco-evolutionary dynamics lead to functionally robust and redundant communities",
@@ -16,23 +16,30 @@
       "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=Fqnde5sAAAAJ&citation_for_view=Fqnde5sAAAAJ:ufrVoPGSRksC"
     },
     {
+      "title": "Fluctuating Environments Favor Extreme Reproductive Delays and Penalize Intermediate Ones",
+      "authors": "Jorge Hidalgo and Lorenzo Fant and Rafael Rubio de Casas and Miguel A. Muñoz",
+      "journal": "PRX Life",
+      "year": 2026,
+      "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=Fqnde5sAAAAJ&citation_for_view=Fqnde5sAAAAJ:UebtZRa9Y70C"
+    },
+    {
       "title": "Scaling laws and stochastic constraints in the functional architecture of genomes and ecosystems",
       "authors": "Emanuele Pigani and Samir Suweis and Sandro Azaele and Daniele Iudicone and Davide Bernardi and Kobe Simoens and Annamaria Bupu and Lorenzo Fant and Jacopo Grilli",
-      "journal": "",
+      "journal": "APS Global Physics Summit 2026",
       "year": 2026,
       "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=Fqnde5sAAAAJ&citation_for_view=Fqnde5sAAAAJ:_FxGoFyzp5QC"
     },
     {
       "title": "Competition dynamics and evolutionary strategies of bacteriocin-encoding bacteriophages",
       "authors": "Akari Matsuki and Lorenzo Fant and Jaka J Lazar and Anna Dragoš and Jacopo Grilli",
-      "journal": "",
+      "journal": "APS Global Physics Summit 2026",
       "year": 2026,
       "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=Fqnde5sAAAAJ&citation_for_view=Fqnde5sAAAAJ:LkGwnXOMwfcC"
     },
     {
       "title": "Global fishing activities and their impacts on marine biodiversity and coastal community well-being: quantitative analyses",
       "authors": "Romina Wild and Donata Canu and Guido Sanguinetti and Cosimo Solidoro and Lorenzo Fant and Onofrio Mazzarisi",
-      "journal": "American Geophysical Union, Ocean Sciences Meeting",
+      "journal": "American Geophysical Union, Ocean Sciences Meeting, HC24D-0166",
       "year": 2026,
       "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=Fqnde5sAAAAJ&citation_for_view=Fqnde5sAAAAJ:eQOLeE2rZwMC"
     },
@@ -58,13 +65,6 @@
       "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=Fqnde5sAAAAJ&citation_for_view=Fqnde5sAAAAJ:Se3iqnhoufwC"
     },
     {
-      "title": "Fluctuating Environments Favor Extreme Dormancy Strategies and Penalize Intermediate Ones",
-      "authors": "Jorge Hidalgo and Lorenzo Fant and Rafael Rubio de Casas and Miguel A Muñoz",
-      "journal": "arXiv preprint arXiv:2512.05856",
-      "year": 2025,
-      "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=Fqnde5sAAAAJ&citation_for_view=Fqnde5sAAAAJ:W7OEmFMy1HYC"
-    },
-    {
       "title": "Biomass competition connects individual and community scaling patterns",
       "authors": "Lorenzo Fant and Giulia Ghedini",
       "journal": "Nature Communications",
@@ -81,7 +81,7 @@
     {
       "title": "Stochastic ecology and evolution in bacterial communities",
       "authors": "Lorenzo Fant",
-      "journal": "",
+      "journal": "SISSA",
       "year": 2022,
       "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=Fqnde5sAAAAJ&citation_for_view=Fqnde5sAAAAJ:qjMakFHDy7sC"
     },

@@ -33,12 +33,18 @@ jobs:
           done
           exit 1
 
+      # Preprint -> published on the research page (bioRxiv/arXiv/Crossref; independent of Scholar)
+      - name: Update research page references
+        if: always()
+        run: python scripts/update_research.py
+
       - name: Commit if changed
+        if: always()
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git diff --quiet publications/data.json || (
-            git add publications/data.json &&
+          git diff --quiet publications/data.json research/index.html || (
+            git add publications/data.json research/index.html &&
             git commit -m "chore: update publications from Google Scholar [skip ci]" &&
             git push
           )

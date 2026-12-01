@@ -50,3 +50,9 @@ Created `dist/site.css` with all shared CSS (design tokens, reset, nav, hero, fo
 - Initial mode: saved `localStorage.dark` if set, else device `prefers-color-scheme` (head script, all 5 pages).
 - 2026-11-30: manual runs failed: scholarly 1.7.11 imports `bibtexparser.bibdatabase`, removed in bibtexparser 2.x → pinned `bibtexparser<2` in workflow (verified locally: 16 pubs). Bumped checkout@v5, setup-python@v6 (Node 24).
 - Excluded junk Scholar entries via `EXCLUDE_TITLES` in fetch_scholar.py ("Bassi,.(2016)", "New Approaches To Nuclear Quantum Effects…"); also removed from data.json.
+
+## Scholar fetch rewrite + research-page auto-update (2026-12-01)
+- Google Scholar per-paper pages now sit behind a JS "Verifying…" wall (sgsync) → `scholarly.fill(pub)` fails. `fetch_scholar.py` now reads only the profile list: journal parsed from the `citation` string; authors kept from previous data.json (by scholar_url, then title), else Crossref exact-title lookup. No per-pub fill.
+- `scripts/update_research.py` (stdlib): research/index.html links ending "&mdash; Preprint" → looks up published DOI via api.biorxiv.org/pubs (bioRxiv/medRxiv) or arXiv API `<arxiv:doi>` (fallback Crossref exact title); journal/year from Crossref; rewrites href to doi.org and text to "Journal, year". Workflow runs it with `if: always()` and commits research/index.html too.
+- First run: Macocco/Grilli → PLOS Comp Biol 2026 (10.1371/journal.pcbi.1014437); Hidalgo et al. → PRX Life 2026 (10.1103/8hh4-2x4c).
+- render.js: CONF_RE + "summit"; THESIS_RE hides "SISSA" (PhD thesis) — keeps publications page = same 7 entries as before.

@@ -14,14 +14,14 @@ jobs:
       actions: write   # needed by the keep-alive step
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.11"
 
       - name: Install scholarly
-        run: pip install scholarly
+        run: pip install scholarly "bibtexparser<2"   # scholarly 1.7.11 breaks with bibtexparser 2.x
 
       # Google Scholar intermittently blocks GitHub runners; retry a few times.
       - name: Fetch publications

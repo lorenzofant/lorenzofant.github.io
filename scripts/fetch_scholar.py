@@ -18,8 +18,8 @@ def build_scholar_url(pub_id):
 def fetch():
     try:
         from scholarly import scholarly
-    except ImportError:
-        print("scholarly not installed — run: pip install scholarly", file=sys.stderr)
+    except ImportError as e:
+        print(f"Cannot import scholarly ({e}) — run: pip install scholarly 'bibtexparser<2'", file=sys.stderr)
         sys.exit(1)
 
     print(f"Fetching author {SCHOLAR_ID} …")
